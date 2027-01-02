@@ -2,6 +2,8 @@
 
 Draft, 30 December 2026. Not yet tested on real hardware.
 
+> ⚠️ **Do not buy parts or wire from this guide for the first prototype.** [Prototype v1](https://github.com/weiboz0/crawlrover/blob/main/docs/designs/001-prototype-v1.md) uses a simpler two-joint lift with different power wiring, limits and controller settings. This guide describes the later five-joint arm and needs the same safety corrections first.
+
 ## Before you start
 
 This guide builds a five-joint camera arm for the Overlander-T from the goBILDA parts already ordered, in seven stages. Finish each stage’s check before starting the next. The [arm design page](arm-design.html) explains why each part and size was chosen.
@@ -239,7 +241,7 @@ Keep the arm on the bench for this stage. Remove the battery before each mechani
 
 ## Stage 6: Write the control software
 
-The simulated arm is written: limits, poses, the hold rule, the web controls and the driving limit all work without hardware. The Maestro driver and current sensor still need the real parts.
+The simulated arm is written: limits, poses, the hold rule, the web controls and the driving limit all work without hardware. The Maestro driver and current sensor still need the real parts. The driving limit still has the gap described in step 6.8.
 
 ### Build it in this order
 
@@ -250,7 +252,7 @@ The simulated arm is written: limits, poses, the hold rule, the web controls and
 - [ ] **6.5** Add the Maestro driver. On a Raspberry Pi its command port is usually `/dev/ttyACM0`.
 - [ ] **6.6** Read the current sensor. If servo current stays high for 0.5 s, hold and warn the operator. Set the limit from the stage 4 readings.
 - [x] **6.7** Add hold-to-move buttons, pose buttons and a Hold button to the web page.
-- [x] **6.8** Limit driving to 0.3 m/s unless the arm is folded.
+- [ ] **6.8** Limit driving to 0.3 m/s unless the arm is folded. Partly done: a fast drive command sent just after an arm command still gets through. Fix this before stage 7.
 - [ ] **6.9** Make shutdown fold the arm first, then stop.
 
 ### Pose settings
@@ -314,7 +316,7 @@ The middle of the deck is a hinged door, so the arm sits on a removable bridge a
 
 ### Test while driving
 
-- [ ] **7.14** Drive slowly on a flat floor with the arm folded, then with it forward at 0.3 m/s or less.
+- [ ] **7.14** Check that step 6.8 is ticked. Drive slowly on a flat floor with the arm folded, then with it forward at 0.3 m/s or less.
 - [ ] **7.15** Drive up, down and across a 20° ramp with the arm folded. Have a helper ready to steady the rover.
 - [ ] **7.16** Build a mock crawl space at home: a board 610 mm above the floor, dim light, and pipes made of cardboard.
 - [ ] **7.17** Inspect ten marked targets in it. Count how many you can see clearly.

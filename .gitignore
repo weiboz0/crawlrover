@@ -4,7 +4,12 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 dist/
-.env
+.env*
+.gh-token
+*.pem
+id_rsa
+id_ed25519
+*.key
 
 # Footage of real homes, datasets and model weights never go in this public repo.
 /data/
@@ -13,9 +18,14 @@ dist/
 *.mkv
 *.mov
 *.avi
+*.webm
+*.m4v
 *.h264
+*.h265
+*.hevc
 *.pt
 *.pth
 *.onnx
 *.tflite
 *.safetensors
+*.gguf

@@ -3,6 +3,8 @@
 ## Milestone 0: end-to-end system on a small rover
 - [x] Project skeleton with a simulated chassis
 - [x] Simulated arm with web controls and safety rules
+- [ ] Fix the known safety gaps in the simulated rover (before any hardware driver)
+- [ ] Build [prototype v1](https://github.com/weiboz0/crawlrover/blob/main/docs/designs/001-prototype-v1.md): two-joint camera lift, two cameras, network cable
 - [ ] Waveshare chassis driver
 - [ ] Live video over WebRTC
 - [ ] Footage storage and key-frame extraction
