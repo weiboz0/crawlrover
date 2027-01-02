@@ -38,10 +38,13 @@ See [architecture](docs/architecture.md), [arm design](https://weiboz0.github.io
 ## Development
 
 ```sh
-uv run pytest
-uv run ruff check
-uv run ruff format
+uv run pytest              # tests
+uv run ruff format         # format code
+bash scripts/ci-local.sh   # everything CI checks; run before merging
 ```
+
+Changes follow the [development workflow](docs/development-workflow.md): a numbered plan, two
+independent reviews and a pull request. Project rules are in [AGENTS.md](AGENTS.md).
 
 ## Safety and privacy
 

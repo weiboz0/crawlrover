@@ -1,0 +1,4 @@
+# Working records are for GitHub readers, and braces in them could break the site build.
+exclude:
+  - plans
+  - designs
